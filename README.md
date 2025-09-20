@@ -1,80 +1,81 @@
-# Seat_Controller_ECU
+## E-mobility Seat Controller project
 
 
+## The **E-mobility Seat Controller** project is designed to make car seats easier and more comfortable to adjust by controlling **height, distance, and incline**.  
 
-## Getting started
+At its core, the system uses an **STM microcontroller** as the master, running **FreeRTOS** and an **RTE (Runtime Environment)** to manage real-time events.  
+It supports different tasks such as:
+- **Manual Mode**: Adjust seat directly via control switches.  
+- **Automatic Mode**: Recall and apply pre-saved seat positions.  
+- **Mode Manager / Switch**: Handles transitions between manual and automatic modes. 
+- **I2C and SPI Send**: Used to transmit signals to the Bridge and the EEProm at the specified time and they occur with low priority.  
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Additional MCUs:  
+- **Arduino Bridge ("Bus Sniffer")**: Communicates between STM and the external application via **I2C**.  
+- **Arduino EEPROM Module**: Connects to the STM via **SPI** to handle data persistence, supporting:  
+  - Read/Write Byte  
+  - Read all hexa/decimal Bits  
+  - Write All starting from 0 
+  - Write All using range of adresses 
+  - Erase to zero/ range
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This design enables **real-time responsiveness**, **persistent storage**, and **flexible operation** modes compared to basic seat controllers.
 
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/meetup_group-e-mobility/seat_controller_ecu.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/meetup_group-e-mobility/seat_controller_ecu/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
+## Badges  (CI/CD)
 On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
 ## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+![alt text](image.png)
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+1. Clone the repository:
+   ```bash
+   git clone https://gitlab.com/meetup_group-e-mobility/seat_controller_ecu.git
+   cd seat-controller
+2. Flash STM firmware using STM32CubeProgrammer.
+3. Upload Arduino sketches (Bridge & EEPROM) using Arduino IDE.
+4. Connect hardware according to the wiring diagram included in the visuals. 
+5. Launch the application to communicate with the system.
+
+## Requirements
+1. STM32 microcontroller (FreeRTOS + RTE)
+2. Arduino UNO (Bridge – I2C)
+3. Arduino UNO (EEPROM – SPI)
+4. Companion PC/mobile application
+5. Visual studio code with C# extension and Ardiono IDE for Application and Arduino
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+The STM communicates with the Bridge Arduino, which forwards messages to the application.
+STM → Bridge Commands
+1. Alive Message:
+Sent periodically with:
+Timestamp/ Counter
+
+2. Target Commands:
+Sent once per change:
+Seat height target/ Incline target/ Slide target
+
+3. Periodic Updates:
+Current values of: 
+Height/ Incline/ Slide
+
+4. Control Request:
+Command to adjust the three seat parameters to new requested values.
+
+5. Fault Messages (Fault 1, Fault 2):
+Sent once upon fault detection. Includes diagnostic data, which is also stored in EEPROM for later retrieval including the error source (eg, out of range, time ran out)
+
+The EEPROM is used to include each value in its specified byte or range of bits such as: 
+WA 0x20 - 3 - 10 **Writes 10 starting form 0x20 for 3 bytes**
 
 ## Support
 Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
 ## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- Add **safety features** (e.g. failsafe handling).  
+- Implement **diagnostic log manager** for error/fault tracking.  
+- Integrate **CAN bus support** for compatibility with modern automotive networks.  
+- Create **comprehensive unit tests** and hardware-in-the-loop testing setup.  
 
 ## Contributing
 State if you are open to contributions and what your requirements are for accepting them.
@@ -84,7 +85,12 @@ For people who want to make changes to your project, it's helpful to have some d
 You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
 ## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- **[Moatasem Osama]** – Project Manager & Lead Developer  
+- **[Ahmad Yasser]** - Responsible for communication protocols, RTE and FreeArtos
+- **[Amr Yasser]** - Developed GUI for the Applications 
+- **[Noreen Adham]** - Developing backend/frontend for the EEPROM aaplication using C#
+- **[Karen Hany]** - Developing backend/frontend for the bus sniffer aaplication using C#
+- **[Haneen Nabil]** - Developed Arduino IDE code and Hardware for the Stm > Bridge Application
 
 ## License
 For open source projects, say how it is licensed.
