@@ -1,0 +1,10 @@
+21:34:41 **** Incremental Build of configuration Debug for project STM32_MASTER ****
+make -j16 all 
+arm-none-eabi-size  STM32_MASTER.elf 
+   text	   data	    bss	    dec	    hex	filename
+  48348	    112	  21464	  69924	  11124	STM32_MASTER.elf
+Finished building: default.size.stdout
+ 
+
+21:34:42 Build Finished. 0 errors, 0 warnings. (took 1s.38ms)
+
