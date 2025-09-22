@@ -1736,11 +1736,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Karen Hany\\Downloads\\I2c Bus Sniffer\\SerialPanel.WinForms.csproj",
+      "projectUniqueName": "C:\\Users\\Karen Hany\\OneDrive\\Desktop\\projects\\seat_controller_ecu\\tools\\I2c Bus Sniffer\\SerialPanel.WinForms.csproj",
       "projectName": "SerialPanel.WinForms",
-      "projectPath": "C:\\Users\\Karen Hany\\Downloads\\I2c Bus Sniffer\\SerialPanel.WinForms.csproj",
+      "projectPath": "C:\\Users\\Karen Hany\\OneDrive\\Desktop\\projects\\seat_controller_ecu\\tools\\I2c Bus Sniffer\\SerialPanel.WinForms.csproj",
       "packagesPath": "C:\\Users\\Karen Hany\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Karen Hany\\Downloads\\I2c Bus Sniffer\\obj\\",
+      "outputPath": "C:\\Users\\Karen Hany\\OneDrive\\Desktop\\projects\\seat_controller_ecu\\tools\\I2c Bus Sniffer\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

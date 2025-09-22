@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SerialPanel.WinForms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+10d8c8a2c67df68dfe40bcf28830d2f57befb0b9")]
 [assembly: System.Reflection.AssemblyProductAttribute("SerialPanel.WinForms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SerialPanel.WinForms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

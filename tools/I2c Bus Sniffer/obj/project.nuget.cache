@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "xR/HfagUkTM=",
+  "dgSpecHash": "J+FaFj+AYVs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Karen Hany\\Downloads\\I2c Bus Sniffer\\SerialPanel.WinForms.csproj",
+  "projectFilePath": "C:\\Users\\Karen Hany\\OneDrive\\Desktop\\projects\\seat_controller_ecu\\tools\\I2c Bus Sniffer\\SerialPanel.WinForms.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Karen Hany\\.nuget\\packages\\runtime.android-arm.runtime.native.system.io.ports\\9.0.8\\runtime.android-arm.runtime.native.system.io.ports.9.0.8.nupkg.sha512",
     "C:\\Users\\Karen Hany\\.nuget\\packages\\runtime.android-arm64.runtime.native.system.io.ports\\9.0.8\\runtime.android-arm64.runtime.native.system.io.ports.9.0.8.nupkg.sha512",

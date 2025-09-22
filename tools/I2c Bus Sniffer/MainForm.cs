@@ -13,7 +13,7 @@ namespace SerialPanel.WinForms
     {
         // --- Controls ---
         ComboBox cmbPorts = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 120 };
-        TextBox txtBaud = new() { Text = "9600", Width = 120 };
+        TextBox txtBaud = new() { Text = "115200", Width = 120 };
         CheckBox chkConnect = new() { Text = "ON / OFF", AutoSize = true };
         Panel ledConn = new() { Width = 24, Height = 24, BackColor = Color.Transparent };
         TextBox txtSignal = new() { Width = 300 };
@@ -216,6 +216,11 @@ namespace SerialPanel.WinForms
 
         void SetStatus(string msg, bool ok = true)
         {
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(() => SetStatus(msg, ok)));
+                return;
+            }
             lblStatusText.Text = msg;
             SetLed(ledStatus, ok);
         }
