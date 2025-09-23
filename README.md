@@ -8,11 +8,11 @@ It supports different tasks such as:
 - **Manual Mode**: Adjust seat directly via control switches.  
 - **Automatic Mode**: Recall and apply pre-saved seat positions.  
 - **Mode Manager / Switch**: Handles transitions between manual and automatic modes. 
-- **I2C and SPI Send**: Used to transmit signals to the Bridge and the EEProm at the specified time and they occur with low priority.  
+- **I2C Send**: Used to transmit signals to the Bridge and the EEProm at the specified time and they occur with low priority.  
 
 Additional MCUs:  
-- **Arduino Bridge ("Bus Sniffer")**: Communicates between STM and the external application via **I2C**.  
-- **Arduino EEPROM Module**: Connects to the STM via **SPI** to handle data persistence, supporting:  
+- **esp32 Bridge ("Bus Sniffer")**: Communicates between STM and the external application via **I2C**.  
+- **Arduino EEPROM Module**: Connects to the STM via **I2C** to handle data persistence, supporting:  
   - Read/Write Byte  
   - Read all hexa/decimal Bits  
   - Write All starting from 0 
@@ -39,8 +39,8 @@ On some READMEs, you may see small images that convey metadata, such as whether 
 
 ## Requirements
 1. STM32 microcontroller (FreeRTOS + RTE)
-2. Arduino UNO (Bridge – I2C)
-3. Arduino UNO (EEPROM – SPI)
+2. esp32 (Bridge – I2C)
+3. Arduino UNO (EEPROM – I2C)
 4. Companion PC/mobile application
 5. Visual studio code with C# extension and Ardiono IDE for Application and Arduino
 
