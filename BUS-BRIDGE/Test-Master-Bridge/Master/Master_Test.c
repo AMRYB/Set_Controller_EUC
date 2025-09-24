@@ -725,7 +725,7 @@ void StartSendAliveTask(void *argument)
   {
     /* Compose message */
     message_t m;
-    m.timestamp = (uint16_t)(HAL_GetTick() & 0xFFFFu);  // wrap every ~65s
+    m.timestamp = (uint16_t)(HAL_GetTick() & 0xFFFFu);  // wrap every 65s
     m.counter   = alive_ctr++;
 
     /* Pack message into bytes (little-endian) */
