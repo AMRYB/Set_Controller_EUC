@@ -1,9 +1,9 @@
 #include <Arduino.h>
 #include <EEPROM.h>
 
-#define BAUDRATE 9600
+#define BAUDRATE 9600 // The Default Baudrate For EEPROM
 
-// -------- helpers --------
+// -------- helpers --------, This Function Handle the format that will be received to the eeprom from the test bench (EEPROM Simulator)
 static long parseNum(const String &s) { return strtol(s.c_str(), nullptr, 0); }
 
 static void splitDash(const String &line, String parts[], int &count, int maxParts=5) {
@@ -38,7 +38,7 @@ void setup() {
   Serial.println("EEPROM interface ready @9600");
   Serial.print("Hardware EEPROM bytes: ");
   Serial.println(EELEN);
-
+    // The Format That Should Be Sent
   Serial.println("Commands:");
   Serial.println("  W-<addr>-<val>          (write byte)");
   Serial.println("  R-<addr>                (read byte)");
@@ -61,8 +61,8 @@ void loop() {
   if (cmd.startsWith("r-")) cmd.setCharAt(0, 'R');
   if (cmd.startsWith("er")) cmd.setCharAt(0, 'E');
 
-  // --- Write Byte: W-<addr>-<value> ---
-  if (cmd.startsWith("W-")) {
+  // --- Write Byte: W-<addr>-<value> ---, This Function Used to write one byte to eeprom by Writing (W-any address in the memory- Value)
+  if (cmd.startsWith("W-")) { 
     String parts[3]; int n=0; splitDash(cmd, parts, n, 3);
     if (n != 3) { Serial.println("ERR: Use W-<addr>-<value>"); return; }
     long addr = parseNum(parts[1]);
@@ -75,8 +75,8 @@ void loop() {
     return;
   }
 
-  // --- Read Byte: R-<addr> ---
-  if (cmd.startsWith("R-")) {
+  // --- Read Byte: R-<addr> ---, This Function Used to read one byte from eeprom by Writing (R-any address in the memory)
+  if (cmd.startsWith("R-")) { 
     long addr = parseNum(cmd.substring(2));
     if (addr < 0 || addr >= EELEN) { Serial.println("ERR: Address out of range"); return; }
     int v = EEPROM.read((int)addr);
@@ -85,7 +85,7 @@ void loop() {
     return;
   }
 
-  // --- Read All: RA (decimal, 8 bytes per line) ---
+  // --- Read All: RA (decimal, 8 bytes per line) ---, This Function Used to Read all the eeprom in decimal by Writing (RA)
   if (cmd == "RA") {
     Serial.println("OK DUMP BEGIN");
     for (int i = 0; i < EELEN; ++i) {
@@ -98,7 +98,7 @@ void loop() {
     return;
   }
 
-  // --- Read All HEX: RAH (hex, address labels, 8 per line) ---
+  // --- Read All HEX: RAH (hex, address labels, 8 per line) ---, This Function Used to Read all the eeprom in hexa by Writing (RAH)
   if (cmd == "RAH") {
     Serial.println("OK HEX DUMP BEGIN");
     for (int i = 0; i < EELEN; i += 8) {
@@ -117,7 +117,7 @@ void loop() {
     return;
   }
 
-  // --- Write All (fill): WA-<size>-<val> or WA-<start>-<size>-<val> ---
+  // --- Write All (fill): WA-<size>-<val> or WA-<start>-<size>-<val> ---, This Function Used to Write all the eeprom by Writing (WA - size of bytes you want to write in - then the value ) or (WA- you can give a start address - then size - then value)
   if (cmd.startsWith("WA-")) {
     String parts[4]; int n=0; splitDash(cmd, parts, n, 4);
     long start=0, size=-1, val=-1;
@@ -137,7 +137,7 @@ void loop() {
     return;
   }
 
-  // --- ERASE (set to 0xFF) ---
+  // --- ERASE (set to 0xFF) ---,This Function Used to Erase all the eeprom by Writing (ER, will erase all the memory and it will be 0xFF ) or (ER- you can give a start address - then size)
   if (cmd == "ER") {
     fillRangeFF(0, EELEN);
     Serial.println("OK ERASE ALL to 0xFF");
