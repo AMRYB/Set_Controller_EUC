@@ -13,7 +13,7 @@ It supports different tasks such as:
 
 Additional MCUs:  
 - **ESP32 Bridge ("Bus Sniffer")**: Communicates between STM and the external application via **I2C**.  
-- **Arduino EEPROM Module**: Connects to the STM via **I2C** to handle data persistence, supporting:  
+- **Arduino acts as EEPROM**: Connects to the STM via **I2C** to handle data persistence, supporting:  
   - Read/Write Byte  
   - Read All hexa/decimal Bits  
   - Write All starting from 0 
@@ -28,12 +28,12 @@ This design enables **real-time responsiveness**, **persistent storage**, and **
 ### Bus Sniffer Application
 The Bus Sniffer application provides a real-time interface for monitoring and controlling the seat controller system via I2C communication with the Bridge Arduino.
 
-![Bus Sniffer GUI]("D:\Projects\seat_controller_ecu\image2.png")
+![Bus Sniffer GUI](image2.png)
 
 ### EEPROM Simulator Application  
 The EEPROM Simulator application offers a comprehensive interface for reading, writing, and erasing data stored in the EEPROM module via I2C communication.
 
-![EEPROM Simulator GUI]("D:\Projects\seat_controller_ecu\image1.png")
+![EEPROM Simulator GUI](image1.png)
 
 ## Installation
 1. Clone the repository:
@@ -41,9 +41,10 @@ The EEPROM Simulator application offers a comprehensive interface for reading, w
    git clone https://gitlab.com/meetup_group-e-mobility/seat_controller_ecu.git
    cd seat-controller
 2. Flash STM firmware using STM32CubeProgrammer.
-3. Upload Arduino sketches (Bridge & EEPROM) using Arduino IDE.
-4. Connect hardware according to the wiring diagram included in the visuals. 
-5. Launch the application to communicate with the system.
+3. Upload Arduino sketches (EEPROM) using Arduino IDE.
+4. Upload ESP32 sketch (Bridge) using Arduino IDE.
+5. Connect hardware according to the wiring diagram included in the visuals.
+6. Launch the application to communicate with the system.
 
 ## Requirements
 1. STM32 microcontroller (FreeRTOS + RTE)
