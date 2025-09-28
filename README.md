@@ -1,7 +1,7 @@
-## E-mobility Seat Controller project
+## E-mobility Seat Controller Project
 
 
-## The **Seat Controller** project is designed to make car seats easier and more comfortable to adjust by controlling **height, distance, and incline**.  
+## The **Seat Controller** Project is designed to make car seat adjustment easier and more comfortable by controlling the **height, distance, and incline**.  
 
 At its core, the system uses an **STM microcontroller** as the master, running **FreeRTOS** and an **RTE (Runtime Environment)** to manage real-time events.  
 It supports different tasks such as:
