@@ -35,6 +35,24 @@ The EEPROM Simulator application offers a comprehensive interface for reading, w
 
 ![EEPROM Simulator GUI](image1.png)
 
+## Hardware Setup
+
+The project includes a comprehensive hardware demonstration setup featuring the complete seat controller ecosystem:
+
+![Hardware Setup](image.png)
+
+The setup showcases:
+- **STM32 Development Board**: Running FreeRTOS for real-time seat control operations
+- **ESP32 Bridge Module**: Acting as I2C communication bridge between STM and I2C Bus Sniffer application
+- **Arduino UNO EEPROM Simulator**: Handling persistent data storage for seat profiles and fault logs
+- **Breadboard Connections**: Demonstrating I2C communication lines and control interfaces
+- **LED Indicators**: Providing visual feedback for system status and operational modes
+- **Control Switches**: Enabling manual seat adjustment testing
+
+This hardware setup validates the complete system integration, allowing real-time testing of:
+- Seat adjustment modes
+- I2C communication between all modules
+
 ## Installation
 1. Clone the repository:
    ```bash
