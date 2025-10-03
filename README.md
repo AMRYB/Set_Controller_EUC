@@ -39,7 +39,7 @@ The EEPROM Simulator application offers a comprehensive interface for reading, w
 
 The project includes a comprehensive hardware demonstration setup featuring the complete seat controller ecosystem:
 
-![Hardware Setup](image.png)
+![Hardware Setup](Project_Connections.png)
 
 The setup showcases:
 - **STM32 Development Board**: Running FreeRTOS for real-time seat control operations
